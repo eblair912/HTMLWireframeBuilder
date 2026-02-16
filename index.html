@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>📐 Wireframe Builder</h1>
+            <p>Create simple website layouts with ease</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h2>Add Sections</h2>
+                <div class="section-buttons">
+                    <button class="add-btn custom-btn" id="addCustomBtn">✨ Custom Section</button>
+                    <button class="add-btn" data-section="header">+ Header</button>
+                    <button class="add-btn" data-section="nav">+ Nav</button>
+                    <button class="add-btn" data-section="main">+ Main</button>
+                    <button class="add-btn" data-section="section">+ Section</button>
+                    <button class="add-btn" data-section="article">+ Article</button>
+                    <button class="add-btn" data-section="aside">+ Aside</button>
+                    <button class="add-btn" data-section="footer">+ Footer</button>
+                    <button class="add-btn" data-section="div">+ Div</button>
+                </div>
+
+                <div class="controls">
+                    <h2>Screen Size</h2>
+                    <select id="screenSizeSelect" class="screen-size-select">
+                        <option value="320">Mobile S (320px)</option>
+                        <option value="375">Mobile M (375px)</option>
+                        <option value="425">Mobile L (425px)</option>
+                        <option value="768">Tablet (768px)</option>
+                        <option value="1024">Laptop (1024px)</option>
+                        <option value="1440" selected>Desktop (1440px)</option>
+                        <option value="100">Full Width (100%)</option>
+                    </select>
+                </div>
+
+                <div class="controls">
+                    <h2>Spacing</h2>
+                    <div class="spacing-control">
+                        <label for="paddingRange">Padding: <span id="paddingValue">15</span>px</label>
+                        <input type="range" id="paddingRange" min="0" max="50" value="15" class="slider">
+                    </div>
+                    <div class="spacing-control">
+                        <label for="gapRange">Gap: <span id="gapValue">15</span>px</label>
+                        <input type="range" id="gapRange" min="0" max="50" value="15" class="slider">
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <h2>Style</h2>
+                    <div class="spacing-control">
+                        <label for="sectionBgColor">Section Background:</label>
+                        <input type="color" id="sectionBgColor" value="#f8f9fa">
+                    </div>
+                    <div class="spacing-control">
+                        <label for="sectionTextColor">Section Text Color:</label>
+                        <input type="color" id="sectionTextColor" value="#667eea">
+                    </div>
+                    <div class="spacing-control">
+                        <label for="sectionBorderEnabled">
+                            <input type="checkbox" id="sectionBorderEnabled" checked>
+                            Show Border
+                        </label>
+                    </div>
+                    <div class="spacing-control">
+                        <label for="sectionBorderColor">Border Color:</label>
+                        <input type="color" id="sectionBorderColor" value="#667eea">
+                    </div>
+                    <div class="spacing-control">
+                        <label for="sectionBorderWidth">Border Width: <span id="sectionBorderWidthValue">2</span>px</label>
+                        <input type="range" id="sectionBorderWidth" min="0" max="10" value="2" class="slider">
+                    </div>
+                    <div class="spacing-control">
+                        <label for="sectionBorderRadius">Border Radius: <span id="sectionBorderRadiusValue">8</span>px</label>
+                        <input type="range" id="sectionBorderRadius" min="0" max="32" value="8" class="slider">
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <h2>Actions</h2>
+                    <button id="exportBtn" class="action-btn export-btn">📤 Export as Image</button>
+                    <button id="exportJsonBtn" class="action-btn">💾 Export as JSON</button>
+                    <button id="importJsonBtn" class="action-btn">📥 Import JSON</button>
+                    <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
+                    <button id="shareBtn" class="action-btn">🔗 Share Link</button>
+                    <button id="clearBtn" class="action-btn clear-btn">🗑️ Clear All</button>
+                </div>
+
+                <div class="instructions">
+                    <h3>Instructions</h3>
+                    <ul>
+                        <li>Create custom sections or use presets</li>
+                        <li>Drag to sides to place side-by-side</li>
+                        <li>Side-by-side sections auto-match height</li>
+                        <li>Resize: drag edges</li>
+                        <li>Click section labels to edit</li>
+                        <li>Click × to remove sections</li>
+                        <li>Export your wireframe when done</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <div class="canvas-wrapper">
+                <div id="canvas" class="canvas">
+                    <div class="empty-state">
+                        <p>👈 Click the buttons on the left to add sections to your wireframe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
